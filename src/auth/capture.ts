@@ -70,6 +70,15 @@ export function deriveTokenExpiry(
 }
 
 /**
+ * True for sharepoint.com and its subdomains, with or without the leading dot
+ * a cookie domain carries. "evilsharepoint.com" must not pass.
+ */
+export function isSharePointDomain(domain: string): boolean {
+  const d = domain.toLowerCase().replace(/^\./, '');
+  return d === 'sharepoint.com' || d.endsWith('.sharepoint.com');
+}
+
+/**
  * Serialize the cookies for `host` AND its parent domain. The parent-domain
  * part is why one session covers both the team-sites host and the -my
  * OneDrive for Business host.
@@ -165,7 +174,7 @@ export async function captureSession(opts: CaptureOptions): Promise<SharepointSe
       host: opts.host,
       cookies,
       capturedAt: new Date().toISOString(),
-      tokenExpiresAt: deriveTokenExpiry(all.filter((c) => c.domain.includes('sharepoint.com'))),
+      tokenExpiresAt: deriveTokenExpiry(all.filter((c) => isSharePointDomain(c.domain))),
     };
   } finally {
     await context.close().catch(() => {
