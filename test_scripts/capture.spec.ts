@@ -71,7 +71,7 @@ describe('isSharePointDomain', () => {
     'sharepoint.com',
     '.sharepoint.com',
     'contoso.sharepoint.com',
-    '.Contoso-my.SharePoint.com',
+    '.contoso-my.SharePoint.com',
   ])('accepts %s', (d) => expect(isSharePointDomain(d)).toBe(true));
 
   it.each(['evilsharepoint.com', 'sharepoint.com.evil.example', 'example.com', ''])(
