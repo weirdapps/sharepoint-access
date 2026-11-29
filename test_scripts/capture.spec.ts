@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { deriveTokenExpiry, collectCookieHeader } from '../src/auth/capture';
+import { deriveTokenExpiry, collectCookieHeader, isSharePointDomain } from '../src/auth/capture';
 
 describe('deriveTokenExpiry', () => {
   it('reports the FedAuth cookie expiry', () => {
@@ -64,4 +64,18 @@ describe('collectCookieHeader', () => {
   it('returns an empty string when nothing matches', () => {
     expect(collectCookieHeader([all[2]], 'x.sharepoint.com')).toBe('');
   });
+});
+
+describe('isSharePointDomain', () => {
+  it.each([
+    'sharepoint.com',
+    '.sharepoint.com',
+    'contoso.sharepoint.com',
+    '.Contoso-my.SharePoint.com',
+  ])('accepts %s', (d) => expect(isSharePointDomain(d)).toBe(true));
+
+  it.each(['evilsharepoint.com', 'sharepoint.com.evil.example', 'example.com', ''])(
+    'rejects %s',
+    (d) => expect(isSharePointDomain(d)).toBe(false),
+  );
 });
