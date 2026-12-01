@@ -14,7 +14,7 @@ jobs:
     # fallback pushes the branch and then fails the job with "GitHub Actions is
     # not permitted to create or approve pull requests". See P10 in
     # "Issues - Pending Items.md".
-    uses: weirdapps/shared-workflows/.github/workflows/deps-refresh.yml@d54a5a6927a570766f10cd8bb549adcc8a45030c  # main
+    uses: weirdapps/shared-workflows/.github/workflows/deps-refresh.yml@30c35e822e94b517e7e05608136be6dc20e41276  # main
     with:
       node_version: '22'
       # Node 22 ships npm 10.9.4, whose Arborist crashes on this dependency
